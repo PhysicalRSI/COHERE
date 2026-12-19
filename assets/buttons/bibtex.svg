@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="107" height="38" viewBox="0 0 107 38" fill="#161616">
+  <title>BibTeX</title>
+  <rect x=".5" y=".5" width="106" height="37" rx="6" fill="#e8f4ea" stroke="#161616"/>
+  <path d="M16 13h7v6c0 4-2 6-6 7l-1-2.5c2.6-.9 3.5-2 3.5-3.5H16Zm10 0h7v6c0 4-2 6-6 7l-1-2.5c2.6-.9 3.5-2 3.5-3.5H26Z"/>
+  <text x="42" y="24" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="bold">BibTeX</text>
+</svg>

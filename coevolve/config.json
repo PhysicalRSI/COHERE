@@ -1,0 +1,97 @@
+{
+  "models": {
+    "system2": null,
+    "system1": null,
+    "writer": null,
+    "reviewer": null
+  },
+  "effort": {},
+  "backends": {
+    "A.s2": "codex",
+    "B.s2": "codex",
+    "S1": "codex",
+    "writer": "codex",
+    "reviewer": "codex",
+    "recommender": "codex"
+  },
+  "agy": {
+    "model": null
+  },
+  "codex": {
+    "command": "codex",
+    "model": null,
+    "service_tier": null,
+    "core_tools": [
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Bash",
+      "observe",
+      "queue",
+      "move_to_pose",
+      "gripper",
+      "reachable",
+      "measure_3d",
+      "status",
+      "lookup",
+      "phase_done",
+      "send_to_s1",
+      "send_to_b",
+      "done",
+      "listen"
+    ]
+  },
+  "proxy": null,
+  "compact_every": 2,
+  "recommender": {
+    "model": null,
+    "codex_model": null,
+    "timeout_s": 4
+  },
+  "tool_search": "true",
+  "context_clear": {
+    "trigger_tokens": 100000,
+    "min_saving_tokens": 30000,
+    "keep_results": 3,
+    "keep_scripts": 3,
+    "keep_images": 1,
+    "clear_thinking": true
+  },
+  "run_budget_usd": null,
+  "max_nudges": 2,
+  "ping_s": 60,
+  "tools_python": null,
+  "system1": {
+    "budget_usd": null,
+    "max_turns": null
+  },
+  "phases": {
+    "build": {
+      "budget_usd": null,
+      "max_turns": null,
+      "timeout_s": null
+    },
+    "solve": {
+      "budget_usd": null,
+      "max_turns": null,
+      "timeout_s": null
+    },
+    "judge": {
+      "budget_usd": null,
+      "max_turns": null,
+      "timeout_s": 900
+    },
+    "write": {
+      "budget_usd": null,
+      "max_turns": null,
+      "timeout_s": 3600
+    },
+    "review": {
+      "budget_usd": null,
+      "max_turns": null,
+      "timeout_s": 1200
+    }
+  }
+}

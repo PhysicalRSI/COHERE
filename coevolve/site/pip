@@ -1,0 +1,3 @@
+#!/bin/sh
+# The writer's `pip` (hooks.Gate.python_env): its tools' interpreter's, installing into its copy's packages/ (PIP_PREFIX)
+exec "${COHERE_PYTHON:-python3}" -m pip "$@"
