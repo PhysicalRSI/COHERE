@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="38" viewBox="0 0 96 38" fill="#161616">
+  <title>arXiv</title>
+  <rect x=".5" y=".5" width="95" height="37" rx="6" fill="#deebf7" stroke="#161616"/>
+  <path d="M18 10h9l5 5v13H18Z M27 10v5h5 M21.5 19h7 M21.5 23h5" fill="none" stroke="#161616" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="42" y="24" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="bold">arXiv</text>
+</svg>

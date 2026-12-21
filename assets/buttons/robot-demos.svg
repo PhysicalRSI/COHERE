@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="154" height="38" viewBox="0 0 154 38" fill="#161616">
+  <title>Robot Demos</title>
+  <rect x=".5" y=".5" width="153" height="37" rx="6" fill="#fce5d5" stroke="#161616"/>
+  <circle cx="25" cy="19" r="8.5" fill="none" stroke="#161616" stroke-width="1.6"/>
+  <path d="M23 14.7v8.6l6.6-4.3Z"/>
+  <text x="42" y="24" font-family="Arial, Liberation Sans, sans-serif" font-size="15" font-weight="bold">Robot Demos</text>
+</svg>

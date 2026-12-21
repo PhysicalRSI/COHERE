@@ -1,0 +1,27 @@
+# Machine configuration, credentials and runtime outputs
+/.runtime/
+/runs/
+/.venv/
+/.cohere-agy/
+/.claude/
+/.codex/
+/.mcp.json
+.env
+.env.*
+*.env
+*.local.json
+*.token
+*.key
+*.pem
+*.p12
+*.log
+/local/
+/backends.json
+/tasks.json
+/tools/.scratch/
+/build/
+/dist/
+*.egg-info/
+.ruff_cache/
+__pycache__/
+*.py[cod]

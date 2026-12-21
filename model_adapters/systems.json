@@ -1,0 +1,11 @@
+{
+  "_comment": "Independent SDK adapter defaults. Set COHERE_SYSTEMS_CONFIG to supply a separate mapping.",
+  "system2": {
+    "adapter": "deepseek",
+    "model": "deepseek-v4-pro"
+  },
+  "system1": {
+    "adapter": "deepseek",
+    "model": "deepseek-flash"
+  }
+}
