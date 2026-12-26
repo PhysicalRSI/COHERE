@@ -39,7 +39,7 @@ In our [real-world study](https://hydrofoooil.github.io/COHERE/#abstract), five 
 2. **Reflect in the background.** A Writer reads episode traces and proposes changes to skill cards and Python tools. A separate Reviewer can accept, defer or reject individual changes while the robots continue working.
 3. **Share across robots.** Each robot has its own Git working tree. Fleet validates the combined tool catalog before updating the shared branch. Other robots can retrieve the new skills and tools in subsequent episodes.
 
-This repository contains the agent runtime, the library evolution workflow, seed tools and a reference HTTP adapter. The study's task sets, learned libraries, recordings and hardware drivers are outside this release.
+This repository contains the agent runtime, the library evolution workflow, seed tools and a reference HTTP adapter.
 
 ## Quick start
 
