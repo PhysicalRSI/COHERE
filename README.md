@@ -3,9 +3,9 @@
 
 <p align="center">
   <a href="https://hydrofoooil.github.io/">Ting&nbsp;Mao</a><sup>1,5</sup> &nbsp;
+  <a href="https://shihao1895.github.io/">Hao&nbsp;Shi</a><sup>2</sup> &nbsp;
   Bin&nbsp;Qiu<sup>3</sup> &nbsp;
-  <a href="https://cyanhaze.github.io/">Kai&nbsp;Cheng</a><sup>1</sup> &nbsp;
-  <a href="https://shihao1895.github.io/">Hao&nbsp;Shi</a><sup>2</sup><br>
+  <a href="https://cyanhaze.github.io/">Kai&nbsp;Cheng</a><sup>1</sup><br>
   Yiming&nbsp;Meng<sup>4</sup> &nbsp;
   <a href="https://yanming03.github.io/">Yanming&nbsp;Shao</a><sup>2,*</sup> &nbsp;
   <a href="https://yaomarkmu.github.io/">Yao&nbsp;Mu</a><sup>4</sup> &nbsp;
@@ -129,7 +129,7 @@ If you use COHERE in your research, please cite our [paper](https://arxiv.org/ab
 ```bibtex
 @misc{mao2026cohere,
   title = {Scaling Unattended Evolution of {Robot-Use} Agents in the Real World},
-  author = {Mao, Ting and Qiu, Bin and Cheng, Kai and Shi, Hao and Meng, Yiming and Shao, Yanming and Mu, Yao and Luo, Ping},
+  author = {Mao, Ting and Shi, Hao and Qiu, Bin and Cheng, Kai and Meng, Yiming and Shao, Yanming and Mu, Yao and Luo, Ping},
   year = {2026},
   eprint = {2612.27471},
   archivePrefix = {arXiv},
