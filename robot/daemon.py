@@ -245,6 +245,7 @@ class SessionDaemon:
         self.action_ids = set()               # every action id of this session (command ids are "<id>-<n>")
         self.action_counter = 0
         self.generation = 0                   # bumps on cancel / abort
+        self._motion_epoch = {side: 0 for side in SIDES}  # per arm: new action or reset since a pose was sampled
         self.commanded = None                 # {side: Target} last target sent (measured TCP at start)
         self.gripper_commanded = {side: False for side in SIDES}   # gripper only sent once the agent set it
         self.measured = None                  # {side: {"pose", "gripper"}} from the latest /state
@@ -835,6 +836,15 @@ class SessionDaemon:
         ``/preview?full=`` -- a device capturing above 640x480 adds those frames' full-resolution JPEGs
         (``record["full"]``; ``camera_meta[cam]["full"]`` = /state's {size, crop} of the regular frame in it)."""
         with self._capture_lock:
+            # An action can start and finish while the depth PNG is in flight.
+            # Only an idle arm whose epoch stays unchanged can use this pose.
+            if depth:
+                with self.cond:
+                    idle = {} if self.reset_phase else self._motion_epoch.copy()
+                    for action in self.actions.values():
+                        if action.state in ("queued", "executing"):
+                            for side in action.arms:
+                                idle.pop(side, None)
             state = self.bridge.state()
             images, image_error, sent_depth, sent_full = {}, None, {}, {}
             query = "&".join(f"{key}={','.join(cams)}" for key, cams in (("depth", depth), ("full", full)) if cams)
@@ -880,6 +890,8 @@ class SessionDaemon:
                       "device": {"phase": state.get("phase"), "tracking": bool(state.get("tracking")),
                                  "message": state.get("message")}}
             with self.cond:
+                if depth:
+                    record["idle_epochs"] = idle
                 self.seq += 1
                 record["seq"] = self.seq
                 record["commanded"] = {s: t.as_dict() for s, t in self.commanded.items()}
@@ -1251,8 +1263,7 @@ class SessionDaemon:
                           (record["observed_at"], meta[cam].get("captured_at"), meta[cam].get("depth_captured_at")))
                 side = WRIST_ARM.get(cam)
                 with self.cond:
-                    moving = side is not None and (self.reset_phase is not None or any(
-                        side in a.arms for a in self.actions.values() if a.state in ("queued", "executing")))
+                    moving = side is not None and record["idle_epochs"].get(side) != self._motion_epoch[side]
                 if frame is not None and (jpeg is None or frame.get("sha256") != hashlib.sha256(jpeg).hexdigest()):
                     other_frame = True
                     errors[cam] = (f"STALE: {cam}: the depth PNG is of another camera frame (captured at "
@@ -1266,7 +1277,7 @@ class SessionDaemon:
                                    f"apart, depth {lag:.2f} s after the snapshot began "
                                    f"(limits {DEPTH_SYNC_S:g} / {DEPTH_FETCH_S:g} s); call it again")
                 elif moving:
-                    errors[cam] = (f"STALE: {cam}: the {side} arm is moving, its pose would not match the image; call "
+                    errors[cam] = (f"STALE: {cam}: the {side} arm may have moved during capture; call "
                                    "it again once the arm has stopped (its queue report)")
                 else:
                     depths[cam] = png
@@ -1489,6 +1500,8 @@ class SessionDaemon:
                 action.until_contact = until_contact
                 action.posed = tuple(s for s in SIDES if any("pos" in (wp.get(s) or {}) for wp in parsed))
                 self.actions[action_id] = action
+                for side in arms:
+                    self._motion_epoch[side] += 1
                 self.action_ids.add(action_id)
                 while len(self.actions) > ACTION_HISTORY:
                     oldest = next(iter(self.actions))
@@ -1764,6 +1777,8 @@ class SessionDaemon:
                 summary["interrupted"] = [a.id for a in self.actions.values() if a.state == "executing"]
                 self._abort_actions("cancelled: the agent reset the arms")
                 self.reset_phase = "running"
+                for side in SIDES:
+                    self._motion_epoch[side] += 1
                 self.cond.notify_all()
         try:
             if not dry_run:
